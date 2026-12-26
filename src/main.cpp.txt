@@ -4,8 +4,17 @@
 #include <ELECHOUSE_CC1101_SRC_DRV.h>
 #include <SomfyRemote.h>
 
+#ifdef ESP32
+#define EMITTER_GPIO 2  // for esp32! Transmit on GPIO pin 2.
+#define COLLECTOR_GPIO 4 // GPIO pin 4
+#elif ESP8266
+#define EMITTER_GPIO 5  // for esp8266! Transmit on pin 5 = D1
+#define COLLECTOR_GPIO 4 // pin 4 = D2
+#else
+#define EMITTER_GPIO 6  // for Arduino! Transmit on pin 6.
+#define COLLECTOR_GPIO 0 // Receiver on interrpt 0 => that is pin #2
+#endif
 
-#define EMITTER_GPIO 5
 #define EEPROM_ADDRESS 0
 #define REMOTE 0x5184c8
 
